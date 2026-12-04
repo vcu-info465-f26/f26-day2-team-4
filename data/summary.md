@@ -1,3 +1,3 @@
 ## Music Listening Summary
 
-BTS leads the listening stats with 512,714 plays, while the album ARIRANG by BTS tops the album chart at 256,951 listens. The top album’s count is roughly half of BTS’s total artist listens, showing strong but slightly less concentrated album‑level engagement.
+BTS is the most‑listened artist with 512,768 plays, while the top album is BTS’s ARIRANG at 256,966 listens. The album’s count is roughly half of the artist’s total, showing BTS’s broader catalog receives far more overall streams.
