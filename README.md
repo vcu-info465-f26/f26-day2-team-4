@@ -1,27 +1,67 @@
-We chose the ListenBrainz API, which gathers data about music such as the artists, albums, and the amount of time they were popular. 
-Our two endpoints determine the top 30 listened to artists and albums of the week. 
-Both of our endpoints fetch "count," which helps to narrow down our answer output list to a certain number of outputs.
+# Listen Count Dashboard
 
-## Sprint 2 Dashboard
+The Listen Count Dashboard shows how listening counts for artists and album releases change across saved ListenBrainz snapshots. Visitors can filter by snapshot date, explore charts and data tables, read an AI-generated summary, and ask questions about the listening data.
 
-Public dashboard: https://f26-day2-team-4project-lmbvcmzq4ax9mjaujns7wd.streamlit.app/
+## Public dashboard
 
-To run the dashboard locally, install the packages with `pip install -r requirements.txt`. Then run `python src/build_db.py` to rebuild the database from the committed snapshots. Start the dashboard with `streamlit run src/app.py`.
+https://f26-day2-team-4project-lmbvcmzq4ax9mjaujns7wd.streamlit.app/
 
-## Sprint 3: Summary and Chat
+The dashboard is deployed on Streamlit Community Cloud and runs from the repository’s `main` branch. After a change is merged to `main`, Streamlit Community Cloud deploys the updated app.
 
-The workflow saves dated ListenBrainz snapshots in `data/`. It runs every other day and can also be started manually from GitHub Actions.
+If the app has had no visitors for 12 hours, Streamlit Community Cloud may put it to sleep. If you see a sleep screen, select **“Yes, get this app back up!”** and wait for it to load.
 
-The workflow rebuilds `project.db` from the snapshots, then runs `src/summarize.py`. That script uses the latest date shared by the artist and album data to create `data/summary.md` with listening statistics and an AI summary. The dashboard displays that file and its snapshot date. `project.db` is derived from the snapshots and is not committed.
+## Data and refresh
 
-If summary generation fails, the workflow continues to commit the new snapshot, and the existing summary remains in place.
+The project uses the ListenBrainz API to collect listening-count snapshots for artists and album releases. The dated snapshot files saved in `data/` are the source data.
 
-### Required secret names
+The GitHub Actions refresh workflow runs every other day and can also be started manually. It fetches new data and runs `src/summarize.py` to generate `data/summary.md` from the available listening data. The dashboard displays the summary and the date range it covers.
 
-- GitHub repository secret: `GROQ_API_KEY`
-- GitHub organization secret used by the workflow: `REFRESH_TOKEN1`
+If summary generation fails, the workflow can still commit the new snapshot, and the previous summary remains in place.
+
+The summary and database are derived from the saved snapshots. `project.db` is rebuilt from those snapshots and is not committed to the repository. The generated summary file is committed by the refresh workflow.
+
+The chat uses Groq to answer questions about the listening data shown in the dashboard. It should say when the available data cannot answer a question.
+
+## Run the dashboard locally
+
+You need Python 3.12 or a compatible Python version.
+
+Install the packages listed in `requirements.txt`:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+Rebuild the database from the saved snapshots:
+
+```bash
+python src/build_db.py
+```
+
+Start the dashboard:
+
+```bash
+streamlit run src/app.py
+```
+
+## Chart details
+
+Album releases are identified by their release MBID. The album chart uses a short part of the MBID in each label so releases with the same album and artist names can appear as separate lines.
+
+## Required secret names
+
+Secret values belong in the appropriate GitHub or Streamlit settings. 
+
+- GitHub Actions repository secret: `GROQ_API_KEY`
+- GitHub Actions organization secret: `REFRESH_TOKEN1`
 - Streamlit Community Cloud app secret: `GROQ_API_KEY`
 
-## Sprint 4: Dashboard updates
+## Project files
 
-The dashboard includes a short introduction and music imagery to help first-time visitors understand the page. The summary is concise and shows the date range it covers. Album chart labels include a short release MBID so releases with the same album and artist name appear as separate lines.
+- `src/app.py` runs the Streamlit dashboard.
+- `src/fetch.py` retrieves new ListenBrainz snapshots.
+- `src/build_db.py` builds the database from saved snapshots.
+- `src/summarize.py` generates the listening summary.
+- `data/` contains saved snapshots and the generated summary.
+- `requirements.txt` lists the Python packages needed by the project.
+- `.github/workflows/refresh.yml` defines the scheduled and manual refresh workflow.
