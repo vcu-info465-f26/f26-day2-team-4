@@ -1,3 +1,3 @@
 ## Music Listening Summary
 
-BTS leads with 513,994 listens, and its album ARIRANG tops the album list with 257,567 listens. The top artist’s count is roughly double the highest album’s count, showing BTS’s broader catalog popularity.
+BTS leads with 545,099 listens, and their album ARIRANG tops the album chart with 282,228 listens. The top artist’s total plays far exceed the highest‑ranked album, showing BTS’s broader catalog popularity. All figures are cumulative as of 2026‑12‑10.
